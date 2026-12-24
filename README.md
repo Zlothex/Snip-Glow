@@ -2,7 +2,7 @@
 <h1 align="center">Snip & Glow</h1>
 <p align="center">Kuaför, güzellik ve makyaj salonu oyunu. Telefon, tablet ve bilgisayar. Türkçe ve İngilizce.<br>A hair, beauty and makeup salon game for phone, tablet and computer. Turkish and English.</p>
 
-<p align="center"><img src="images/salon.png" alt="3D salon" width="24%"> <img src="images/sac.png" alt="Saç" width="24%"> <img src="images/makyaj.png" alt="Makyaj" width="24%"> <img src="images/tiras.png" alt="Tıraş" width="24%"></p>
+<p align="center"><img src="images/vitrin.png" alt="Vitrin" width="24%"> <img src="images/salon.png" alt="3D salon" width="24%"> <img src="images/sac.png" alt="Saç" width="24%"> <img src="images/makyaj.png" alt="Makyaj" width="24%"> <img src="images/tiras.png" alt="Tıraş" width="24%"></p>
 
 ## Oyundaki 50 şey
 
@@ -16,6 +16,8 @@
 
 **Salon:** 38. Gerçekçi 3D insanlar 39. Altı müşteri karakteri 40. Sabır ve kahve 41. Pazarlık 42. Yıldız ve bahşiş 43. Önce / sonra karşılaştırması 44. Fotoğraf albümü 45. Gelin, mezuniyet ve defile müşterileri 46. On iki uydurma marka 47. 28 eşyayla 3D dekor 48. Duvar, zemin, ışık ve tabela seçimi 49. Yerdeki saçı süpürme 50. Geliştirmeler ve asistan Ece
 
+**Yeni eklenenler:** kodla kayıt yedeği, adım adım eğitim, grafik ayarı, geri al düğmesi, koltuğa oturan müşteri, 3D'de yeni görünüm, kat kesim ve kâkül, topuz, at kuyruğu ve örgü, müdavim müşteriler.
+
 Ayrıca günlük hedefler, serbest stil modu ve otomatik kayıt var.
 
 ## Çalıştırma
@@ -26,4 +28,4 @@ Ayrıca günlük hedefler, serbest stil modu ve otomatik kayıt var.
 
 Built with [Three.js](https://threejs.org) (MIT). Characters are based on the [MakeHuman](http://www.makehumancommunity.org) base mesh (CC0). Font: Baloo 2 (SIL OFL). All beauty brands in the game are made up.
 
-&copy; Kafakirigi Games
+&copy; 2026 Qulvaris Studios. Tüm hakları saklıdır.
