@@ -16,6 +16,8 @@
 
 **Salon:** 38. Gerçekçi 3D insanlar 39. Altı müşteri karakteri 40. Sabır ve kahve 41. Pazarlık 42. Yıldız ve bahşiş 43. Önce / sonra karşılaştırması 44. Fotoğraf albümü 45. Gelin, mezuniyet ve defile müşterileri 46. On iki uydurma marka 47. 28 eşyayla 3D dekor 48. Duvar, zemin, ışık ve tabela seçimi 49. Yerdeki saçı süpürme 50. Geliştirmeler ve asistan Ece
 
+**Yeni eklenenler:** kodla kayıt yedeği, adım adım eğitim, grafik ayarı, geri al düğmesi, koltuğa oturan müşteri, 3D'de yeni görünüm, kat kesim ve kâkül, topuz, at kuyruğu ve örgü, müdavim müşteriler.
+
 Ayrıca günlük hedefler, serbest stil modu ve otomatik kayıt var.
 
 ## Çalıştırma
