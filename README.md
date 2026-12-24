@@ -2,7 +2,7 @@
 <h1 align="center">Snip & Glow</h1>
 <p align="center">Kuaför, güzellik ve makyaj salonu oyunu. Telefon, tablet ve bilgisayar. Türkçe ve İngilizce.<br>A hair, beauty and makeup salon game for phone, tablet and computer. Turkish and English.</p>
 
-<p align="center"><img src="images/salon.png" alt="3D salon" width="24%"> <img src="images/sac.png" alt="Saç" width="24%"> <img src="images/makyaj.png" alt="Makyaj" width="24%"> <img src="images/tiras.png" alt="Tıraş" width="24%"></p>
+<p align="center"><img src="images/vitrin.png" alt="Vitrin" width="24%"> <img src="images/salon.png" alt="3D salon" width="24%"> <img src="images/sac.png" alt="Saç" width="24%"> <img src="images/makyaj.png" alt="Makyaj" width="24%"> <img src="images/tiras.png" alt="Tıraş" width="24%"></p>
 
 ## Oyundaki 50 şey
 
@@ -26,4 +26,4 @@ Ayrıca günlük hedefler, serbest stil modu ve otomatik kayıt var.
 
 Built with [Three.js](https://threejs.org) (MIT). Characters are based on the [MakeHuman](http://www.makehumancommunity.org) base mesh (CC0). Font: Baloo 2 (SIL OFL). All beauty brands in the game are made up.
 
-&copy; Kafakirigi Games
+&copy; 2026 Qulvaris Studios. Tüm hakları saklıdır.
