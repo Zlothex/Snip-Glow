@@ -323,7 +323,7 @@ const CX=200,CY=236,NF=18;
 function path2nodes(P,n,len){const out=[P[0]];let acc=0,seg=len/(n-1),next=seg;for(let i=1;i<P.length&&out.length<n;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);while(acc+d>=next&&out.length<n){const t=(next-acc)/d;out.push([lerp(P[i-1][0],P[i][0],t),lerp(P[i-1][1],P[i][1],t)]);next+=seg}acc+=d}while(out.length<n)out.push(P[P.length-1].slice());return out}
 function strand(layer,P,n,len,w,col,o={}){const q=path2nodes(P,n,len),F=()=>new Float32Array(n),s={layer,n,seg:len/(n-1),len:n-1,min:1,w,x:F(),y:F(),ox:F(),oy:F(),bx:F(),by:F(),wet:0,curl:F(),foam:F(),dirt:1,tang:0,dmg:0,shine:.35,hold:0,ph:R()*6,v:rnd(.86,1.14),col:[],dye:[],dirty:1,...o};
  for(let i=0;i<n;i++){s.bx[i]=s.x[i]=s.ox[i]=q[i][0];s.by[i]=s.y[i]=s.oy[i]=q[i][1];const k=rnd(.95,1.05);s.col.push(col.map(v=>v*k*(i<2&&n>8?.85:1)));s.dye.push(null)}return s}
-function makeHair(c){const H=[];if(c.male){for(let i=0;i<680;i++){const f=rnd(-1.5,1.5),af=Math.abs(f),side=af>.95,sc=side?rnd(.9,1.03):rnd(.8,1.05);let x=CX+64*sc*Math.sin(f),y=CY-88*sc*Math.cos(f);const P=[[x,y]];let a=side?(f>0?1:-1)*(af*.55-.1)-PI/2+(f>0?1:-1)*1.25+rnd(-.16,.16):PI/2-f*.7+rnd(-.12,.12);const bend=side?(f>0?.05:-.05):.055;for(let k=0;k<12;k++){a+=bend;x+=Math.cos(a)*4.2;y+=Math.sin(a)*4.2;P.push([x,y])}H.push(strand('m',P,6,rnd(30,46),2.5,c.hair,{side,min:.4,sc,tang:rnd(0,.8)}))}H.sort((a,b)=>b.sc-a.sc);return H}
+function makeHair(c){const H=[];if(c.male){for(let i=0;i<680;i++){const f=rnd(-1.5,1.5),af=Math.abs(f),side=af>.95,sc=side?rnd(.9,1.03):rnd(.8,1.05);let x=CX+64*sc*Math.sin(f),y=CY-88*sc*Math.cos(f);const P=[[x,y]];let a=side?(f>0?1:-1)*(af*.55-.1)-PI/2+(f>0?1:-1)*1.25+rnd(-.16,.16):PI/2-f*.7+rnd(-.12,.12);const bend=side?(f>0?.05:-.05):.055;for(let k=0;k<12;k++){a+=bend;x+=Math.cos(a)*4.2;y+=Math.sin(a)*4.2;P.push([x,y])}H.push(strand('m',P,6,rnd(22,34),2.5,c.hair,{side,min:.4,sc,tang:rnd(0,.8)}))}H.sort((a,b)=>b.sc-a.sc);return H}
  const len=c.len,part=c.part;
  for(let i=0;i<54;i++){const u=-1+2*(i+.5)/54+rnd(-.02,.02),P=[];for(let k=0;k<=40;k++){const t=k/40;P.push([CX+u*lerp(52,74+c.vol*10,sm(Math.min(1,t*1.8)))+u*8*t,lerp(196+Math.abs(u)*18,260+len,t)])}const L0=len+260-196-Math.abs(u)*18;H.push(strand('b',P,NF,L0*rnd(.9,1.02),10,c.hair.map(v=>v*.86),{ph:u*3.2+rnd(0,.55),tang:rnd(.2,1)*c.tang}))}
  const N=48;for(const sg of[-1,1])for(let i=0;i<N;i++){const r=1-(i+rnd(0,.8))/N,s0=.71+.37*r,s1=.97+(.15+c.vol*.07)*r,P=[],M=1.72,off=rnd(-3,3);let arc=0,lx,ly;for(let k=0;k<=26;k++){const t=k/26,f=t*M,s=lerp(s0,s1,sm(t)),x=CX+sg*63*s*Math.sin(f)+part*(1-t),y=CY-86*s*Math.cos(f);if(k)arc+=Math.hypot(x-lx,y-ly);lx=x;ly=y;P.push([x,y])}
@@ -385,7 +385,7 @@ function makeClient(o={}){const male=o.male??(R()<.24),c={male,name:pick(NM[male
  c.spots=[];const n=o.clean?0:3+(R()*4|0);for(let i=0;i<n;i++){let x,y,k=0;do{x=rnd(150,250);y=rnd(185,302)}while(k++<40&&(!inEl(200,240,50,66)(x,y)||(Math.abs(y-228)<20&&Math.abs(Math.abs(x-200)-27)<22)||inEl(200,287,26,13)(x,y)||(Math.abs(x-200)<13&&y>240&&y<272)));c.spots.push({x,y,r:rnd(1.8,2.8),h:0})}
  if(!o.clean)c.z.dirt.v.fill(1);
  c.stray=[];if(!o.clean)for(const s of[-1,1])for(let i=0;i<6;i++){const u=rnd(-1,1);c.stray.push({x:200+s*(27+u*13),y:(i<4?rnd(218,221):rnd(203,206))+u*0,a:rnd(-.6,.6),on:1})}
- c.beard=[];if(male&&!o.shaved)for(let i=0;i<430;i++){let x,y,k=0;do{x=rnd(140,260);y=rnd(232,324)}while(k++<60&&!(ZR.beard(x,y)&&c.path));c.beard.push({x,y,a:PI/2+(x-200)*.012+rnd(-.35,.35),l:rnd(4,8),on:1})}
+ c.beard=[];if(male&&!o.shaved)for(let i=0;i<320;i++){let x,y,k=0;do{x=rnd(140,260);y=rnd(232,324)}while(k++<60&&!(ZR.beard(x,y)&&c.path));c.beard.push({x,y,a:PI/2+(x-200)*.012+rnd(-.35,.35),l:rnd(3,6),on:1})}
  c.nails=FING.map(()=>({file:0,col:null,v:new Float32Array(15),d:[],pat:-1,gems:[],cure:0,ex:rnd(3,8)}));
  if(o.clean)c.H.forEach(s=>{s.dirt=0;s.tang=0;s.shine=.9;s.dirty=1});return c}
 
@@ -433,7 +433,7 @@ function drawClient(c,g,opt={}){const sk=g.sk,sh=[sk[0]*.72,sk[1]*.56,sk[2]*.52]
  soft(c,200,262,9,7,hi,.32);const nq=g.male?1.12:.84;c.strokeStyle=rgb(sh,.85,.5);c.lineWidth=1.1;c.lineCap='round';for(const s of[-1,1]){soft(c,200+s*10*nq,262,5,7,sh,.35);c.beginPath();c.moveTo(200+s*10.5*nq,258);c.bezierCurveTo(200+s*13.5*nq,261,200+s*12.5*nq,268,200+s*8*nq,267);c.stroke();c.fillStyle=rgb(sh,.5,.62);ell(c,200+s*5*nq,267,2.5,1.2,-s*.35);c.fill()}
  c.strokeStyle=rgb(sh,.7,.4);c.beginPath();c.moveTo(197,269.500);c.quadraticCurveTo(200,271,203,269.500);c.stroke();
  /* beard */
- if(g.beard.length){c.strokeStyle=rgb(g.hair,.8,.8);c.lineWidth=1.1;c.beginPath();let alive=0;for(const b of g.beard)if(b.on){alive++;c.moveTo(b.x,b.y);c.lineTo(b.x+Math.cos(b.a)*b.l,b.y+Math.sin(b.a)*b.l)}c.stroke();if(alive)for(const b of [0,1])soft(c,200,302,52,24,g.hair,.12*alive/430)}
+ if(g.beard.length){c.strokeStyle=rgb(g.hair,.8,.8);c.lineWidth=1.1;c.beginPath();let alive=0;for(const b of g.beard)if(b.on){alive++;c.moveTo(b.x,b.y);c.lineTo(b.x+Math.cos(b.a)*b.l,b.y+Math.sin(b.a)*b.l)}c.stroke();if(alive)soft(c,200,302,52,24,g.hair,.12*alive/320)}
  c.restore();
  /* mouth */
  const smi=cl((g.mood-.35)*1.5,-.6,1.1),op=opt.photo||g.mood>.85?cl(smi,0,1)*1.9:0;c.save();c.translate(200,286);
@@ -459,7 +459,7 @@ function drawClient(c,g,opt={}){const sk=g.sk,sh=[sk[0]*.72,sk[1]*.56,sk[2]*.52]
  }
  g.cucu.forEach((v,i)=>{if(v){c.save();c.translate(173+i*54,216);c.rotate(.62);c.scale(.95,.95);toolArt(c,'cucu');c.restore()}});
  /* front hair */
- if(g.male){const hc=hairCol(g);let sl=0,sn=0;for(const h of H)if(h.side){sl+=h.len;sn++}const den=cl(sl/sn/3.2,.22,1);c.save();c.beginPath();c.ellipse(CX,CY,65,89,0,-PI*.97,-PI*.03);c.bezierCurveTo(258,205,248,180,226,174);c.quadraticCurveTo(200,167,174,174);c.bezierCurveTo(152,180,142,205,135,228);c.closePath();const f=c.createLinearGradient(0,150,0,232);f.addColorStop(0,rgb(hc,.9,.96));f.addColorStop(.45,rgb(hc,.9,.68+.28*den));f.addColorStop(1,rgb(hc,.9,.12+den*.6));c.filter='blur(1.5px)';c.fillStyle=f;c.fill();c.restore();drawHair(c,H,'m')}
+ if(g.male){const hc=hairCol(g);let sl=0,sn=0;for(const h of H)if(h.side){sl+=h.len;sn++}const den=cl(sl/sn/3.2,.22,1);c.save();c.beginPath();c.ellipse(CX,CY,65,89,0,-PI*.97,-PI*.03);c.bezierCurveTo(258,205,248,180,226,174);c.quadraticCurveTo(200,167,174,174);c.bezierCurveTo(152,180,142,205,135,228);c.closePath();const f=c.createLinearGradient(0,150,0,232);f.addColorStop(0,rgb(hc,.9,.96));f.addColorStop(.45,rgb(hc,.9,.68+.28*den));f.addColorStop(1,rgb(hc,.9,.12+den*.6));if('filter' in c)c.filter='blur(1.5px)';c.fillStyle=f;c.fill();c.restore();drawHair(c,H,'m')}
  else{const hc=hairCol(g);c.fillStyle=rgb(hc,.8);c.beginPath();c.ellipse(CX,CY,66,91,0,PI*1.03,PI*1.97);c.bezierCurveTo(258,214,244,184,200+g.part,174);c.bezierCurveTo(156,184,142,214,134,230);c.closePath();c.fill();soft(c,200,182,50,16,[30,8,10],.2);drawHair(c,H,'f',1);if(g.fringe)drawHair(c,H,'g')}
  /* earrings, accessories */
  if(g.ear)for(const s of[-1,1]){const x=200+s*66,y=262+Math.sin(T*2)*.4;c.save();c.translate(x,y);if(g.ear===1){c.strokeStyle='#8f6417';c.lineWidth=3;ell(c,0,11,8,11);c.stroke();c.strokeStyle='#f3cf74';c.lineWidth=1.7;c.stroke()}else if(g.ear===2){c.fillStyle='#fffaf2';ell(c,0,3,5,5);c.fill();soft(c,1.5,5,5,5,[150,120,130],.5);soft(c,-1.5,1,2.5,2.5,[255,255,255],1)}else{gemArt(c,0,2,3.5,GEM[0]);c.strokeStyle='#e0b357';c.lineWidth=1;c.beginPath();c.moveTo(0,5);c.lineTo(0,12);c.stroke();gemArt(c,0,18,6.5,GEM[1])}c.restore()}
@@ -928,6 +928,8 @@ window.__g={get C(){return C},get job(){return job},get mode(){return mode},S,K,
 requestAnimationFrame(frame);
 }
 </script>
-<script>if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+<script>const VER='1.2.0 · 2026-12-28';(function(){const st=document.createElement('style');st.textContent='#ver{position:fixed;left:0;right:0;bottom:3px;text-align:center;font:600 11px/1 system-ui,sans-serif;color:rgba(255,255,255,.6);pointer-events:none;z-index:99998}#upd{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(40,12,28,.94);color:#fff;font:700 22px system-ui,sans-serif;z-index:99999}#upd small{font-size:13px;opacity:.7;font-weight:500}';document.head.appendChild(st);const v=document.createElement('div');v.id='ver';v.textContent='v'+VER;document.body.appendChild(v)})();
+function showUpd(){if(document.getElementById('upd'))return;const d=document.createElement('div');d.id='upd';d.innerHTML='Güncelleniyor…<small>Updating… · v'+VER+'</small>';document.body.appendChild(d)}
+if('serviceWorker'in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>{r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&had)showUpd()})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)location.reload()})}</script>
 </body>
 </html>
